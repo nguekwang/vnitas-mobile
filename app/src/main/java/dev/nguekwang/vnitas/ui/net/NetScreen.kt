@@ -92,6 +92,7 @@ import dev.nguekwang.vnitas.ui.common.ErrorBanner
 import dev.nguekwang.vnitas.ui.common.FillButton
 import dev.nguekwang.vnitas.ui.common.ListRow
 import dev.nguekwang.vnitas.ui.common.OkButton
+import dev.nguekwang.vnitas.ui.common.ProgressLine
 import dev.nguekwang.vnitas.ui.common.RowProgress
 import dev.nguekwang.vnitas.ui.common.ThumbBox
 import dev.nguekwang.vnitas.ui.common.ToggleSymbol
@@ -341,6 +342,8 @@ fun NetContent(
                 Text("${running.size}")
                 IconButton(onClick = onCancel) { Icon(Icons.Filled.Close, "Stop saving") }
             }
+            // How far the one being saved now has come.
+            ProgressLine(running.values.max(), Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp))
         }
     }
 

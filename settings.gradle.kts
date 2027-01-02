@@ -1,6 +1,8 @@
 pluginManagement {
     repositories {
         google()
+        // Google's copy of Maven Central first, as below: Maven Central itself often answers 429.
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         mavenCentral()
         gradlePluginPortal()
     }

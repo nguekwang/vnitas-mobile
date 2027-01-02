@@ -39,6 +39,15 @@ class PlayerSwipeTest {
 
     private fun settle() = repeat(20) { step(100); Thread.sleep(20) }
 
+    /**
+     * Ends a test with no frame left waiting: a frame still asked for when the test ends is lost with
+     * the test's queue, Compose goes on waiting for it, and the screen of the next test never changes.
+     */
+    private fun close(controller: org.robolectric.android.controller.ActivityController<FragmentActivity>) {
+        controller.pause().stop().destroy()
+        settle()
+    }
+
     private fun swipe(view: View, dp: Int) {
         val x = view.width / 2f
         val y = view.height * 0.4f
@@ -75,7 +84,7 @@ class PlayerSwipeTest {
         settle()
         assertEquals("tabs with the player open", false, bar)
         assertEquals("the request is taken", false, openPlayer.value)
-        controller.pause().stop().destroy()
+        close(controller)
     }
 
     @Test fun onlyALongSwipeDownCloses() {
@@ -100,6 +109,6 @@ class PlayerSwipeTest {
         assertEquals("tabs after a swipe up", false, bar)
         swipe(view, 250)
         assertEquals("tabs after a swipe down", true, bar)
-        controller.pause().stop().destroy()
+        close(controller)
     }
 }

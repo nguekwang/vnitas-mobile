@@ -93,7 +93,6 @@ fun MiniPlayer(now: NowPlaying, controller: Player?, onOpen: () -> Unit, picture
     }
     Surface {
         Column {
-            LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(2.dp))
             Row(
                 Modifier.fillMaxWidth().clickable(onClick = onOpen).padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -115,6 +114,7 @@ fun MiniPlayer(now: NowPlaying, controller: Player?, onOpen: () -> Unit, picture
                 }
                 ShownIconButton(onClick = { controller?.seekToNextMediaItem() }, enabled = now.hasNext) { Icon(Icons.Filled.SkipNext, "Next") }
             }
+            LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(2.dp))
         }
     }
 }
